@@ -119,7 +119,7 @@ try {
       assert.equal(await js('document.querySelector("progress").value'), i + 1);
       if (choices[i] !== null) await radio('Q' + (i + 1), choices[i]);
       await fits();
-      await button(i === 9 ? 'Finish' : 'Next');
+      await button(choices[i] === null ? 'Skip question' : i === 9 ? 'Finish' : 'Next');
     }
   };
   await cdp('Network.enable');

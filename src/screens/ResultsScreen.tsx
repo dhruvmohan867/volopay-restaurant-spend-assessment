@@ -35,7 +35,6 @@ export function ResultsScreen({ scope, answers, onEdit, onScope, onRubric }: Pro
     return (<>
       <p className="error" role="alert">Some answers need correcting before a result can be shown.</p>
       <ul>{result.errors.map(e => <li key={e.field}>{e.field in answers ? `${e.field} ${question(e.field as keyof Answers).area}` : e.field}: {e.message}</li>)}</ul>
-      {nav}
     </>);
   }
 
@@ -48,7 +47,9 @@ export function ResultsScreen({ scope, answers, onEdit, onScope, onRubric }: Pro
 
   return (<>
     <p className="print-only print-title">Restaurant Spend Readiness Assessment · Finance checklist</p>
+    <div className="result-toolbar no-print">{nav}</div>
     <section aria-labelledby="r-score" className={`scorebox ${result.status}`}>
+      <p className="result-status">{result.status === 'complete' ? 'Complete result' : result.status === 'provisional' ? 'Provisional result' : 'Result withheld'}</p>
       <h2 id="r-score">{display.heading}</h2>
       {display.figure && <p className="figure">{display.figure}</p>}
       <p>{display.note}</p>
@@ -171,6 +172,5 @@ export function ResultsScreen({ scope, answers, onEdit, onScope, onRubric }: Pro
       ))}
     </section>
 
-    {nav}
   </>);
 }

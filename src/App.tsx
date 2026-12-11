@@ -45,21 +45,43 @@ export function App() {
 
   return (
     <main>
-      {screen === 'question' && (
-        <div className="progress">
-          <p id="progress-label">Question {index + 1} of {QUESTIONS.length}</p>
-          <progress aria-labelledby="progress-label" value={index + 1} max={QUESTIONS.length} />
-        </div>
-      )}
-      <h1 ref={heading} tabIndex={-1}>{title}</h1>
+      <div className="app-shell">
+        <header className="topbar no-print">
+          <div className="brand-mark" aria-hidden="true">R</div>
+          <span>Restaurant spend</span>
+          <span className="topbar-meta">{screen === 'intro' ? 'Readiness assessment' : screen === 'question' ? 'Assessment in progress' : title}</span>
+        </header>
+        {screen === 'question' && (
+          <div className="progress">
+            <p id="progress-label">Question {index + 1} of {QUESTIONS.length}</p>
+            <progress aria-labelledby="progress-label" value={index + 1} max={QUESTIONS.length} />
+          </div>
+        )}
+        <h1 ref={heading} tabIndex={-1}>{title}</h1>
 
       {screen === 'intro' && (<>
-        <p>Ten questions about how an Indian outlet buys, approves, records and pays. It is a self-reported checklist for your next company-operated outlet, not a benchmark.</p>
-        <p>Each question has three described levels, from absent to consistent and verifiable. You can also say you are unsure.</p>
-        <p>Your answers stay in this browser tab and are cleared when you reload. Nothing is sent or saved.</p>
-        <div className="actions">
-          <button onClick={() => setScreen('scope')}>Start assessment</button>
-          <button className="secondary" onClick={() => { setRubricFrom('intro'); setScreen('rubric'); }}>View scoring rubric</button>
+        <div className="intro-grid">
+          <section className="intro-copy">
+            <p className="eyebrow">Built for Indian restaurant finance teams</p>
+            <p className="intro-lead">Know whether your next company-operated outlet is ready to control purchases, approvals and payments.</p>
+            <p className="intro-support">Ten questions. 10 minutes. A practical readiness view—not a benchmark.</p>
+            <div className="actions intro-actions">
+              <button onClick={() => setScreen('scope')}>Start assessment</button>
+              <button className="secondary" onClick={() => { setRubricFrom('intro'); setScreen('rubric'); }}>View scoring rubric</button>
+            </div>
+          </section>
+          <aside className="intro-panel" aria-label="What you get">
+            <p className="panel-kicker">What you get</p>
+            <ol>
+              <li><strong>Readiness result</strong><span>Complete, provisional or clearly withheld</span></li>
+              <li><strong>Practical next steps</strong><span>Up to three finance priorities</span></li>
+              <li><strong>Printable checklist</strong><span>Answers, findings and verification gaps</span></li>
+            </ol>
+          </aside>
+        </div>
+        <div className="privacy-note">
+          <strong>Private by default.</strong>
+          <span> Your answers stay in this browser tab and are cleared when you reload. Nothing is sent or saved.</span>
         </div>
       </>)}
 
@@ -88,6 +110,7 @@ export function App() {
       )}
 
       {screen === 'rubric' && <RubricScreen onBack={() => setScreen(rubricFrom)} />}
+      </div>
     </main>
   );
 }

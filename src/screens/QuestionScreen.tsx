@@ -41,7 +41,7 @@ export function QuestionScreen({ question: q, answer, onAnswer, onBack, onNext, 
       {answer.kind === 'unanswered' && <p className="note">If you skip this, it counts as an evidence gap.</p>}
       <div className="actions">
         <button type="button" className="secondary" onClick={onBack}>Back</button>
-        <button type="submit">{q.id === 'Q10' ? 'Finish' : 'Next'}</button>
+        <button type="submit">{answer.kind === 'unanswered' ? 'Skip question' : q.id === 'Q10' ? 'Finish' : 'Next'}</button>
         <button type="button" className="link" onClick={onScope}>Change scope</button>
       </div>
     </form>

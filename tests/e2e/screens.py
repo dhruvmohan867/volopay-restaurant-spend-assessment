@@ -37,7 +37,8 @@ def run(b, w, h):
             pg.get_by_label("Doesn’t apply").check(); expect(pg.get_by_role("checkbox")).not_to_be_checked()
             btn("Next").click(); expect(pg.get_by_role("alert")).to_be_visible(); expect(pg.get_by_role("checkbox")).to_be_focused()
             fits(); pg.get_by_role("checkbox").check()
-        btn("Finish" if n == 10 else "Next").click()
+        selected = n in (1, 2, 5)
+        btn("Skip question" if not selected else ("Finish" if n == 10 else "Next")).click()
     expect(h1).to_have_text("Your readiness result"); expect(h1).to_be_focused(); fits()
     btn("Edit answers").click(); at(1); expect(pg.get_by_label(first)).to_be_checked()
     btn("Next").click(); expect(pg.get_by_label("Doesn’t apply")).to_be_checked(); expect(pg.get_by_role("checkbox")).to_be_checked()
@@ -58,7 +59,7 @@ def run(b, w, h):
 
     # keyboard only
     pg.keyboard.press("Tab"); expect(btn("Start assessment")).to_be_focused(); pg.keyboard.press("Enter")
-    for _ in range(3): pg.keyboard.press("Tab")
+    pg.keyboard.press("Tab")
     pg.keyboard.press("Space"); expect(pg.get_by_label("Yes, for all")).to_be_checked(); pg.keyboard.press("Enter"); at(1)
     pg.keyboard.press("Tab"); pg.keyboard.press("Space"); pg.keyboard.press("ArrowDown")
     expect(pg.get_by_label("Rules exist but")).to_be_checked(); pg.keyboard.press("Enter"); at(2)
